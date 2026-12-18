@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieHub - Food Ordering</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #333;
+}
+
+header {
+    background: #e85d24;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header span {
+    font-size: 18px;
+}
+
+.hero {
+    padding: 65px 20px;
+    text-align: center;
+    background: #ffe1cc;
+}
+
+.hero h2 {
+    font-size: 40px;
+    color: #8b3215;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    background: #e85d24;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.menu {
+    padding: 45px 8%;
+}
+
+.menu h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 13px;
+    margin: 0 auto 30px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 5px 15px #0001;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px;
+}
+
+.food-card p {
+    color: #e85d24;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.food-card button {
+    margin-top: 15px;
+    background: #e85d24;
+    color: white;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.cart {
+    margin: 30px 8%;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0001;
+}
+
+.cart h2 {
+    margin-bottom: 15px;
+}
+
+.cart p {
+    margin: 10px 0;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    header {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍔 FoodieHub</h1>
+    <span>🛒 Cart: <b id="cart-count">0</b></span>
+</header>
+
+<section class="hero">
+    <h2>Delicious Food, Delivered Fast!</h2>
+    <p>Fresh food, amazing taste, and happiness in every bite.</p>
+    <button onclick="document.getElementById('menu').scrollIntoView()">
+        Order Now 🍕
+    </button>
+</section>
+
+<section class="menu" id="menu">
+
+    <h2>Our Popular Menu 🍽️</h2>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search your favourite food..."
+        oninput="searchFood()"
+    >
+
+    <div class="food-container" id="food-container">
+
+        <div class="food-card" data-name="burger">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500">
+            <h3>🍔 Cheese Burger</h3>
+            <p>₹149</p>
+            <button onclick="addToCart('Cheese Burger',149)">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-name="pizza">
+            <img src="https://images.unsplash.com/photo- pizza">
+            <h3>🍕 Italian Pizza</h3>
+            <p>₹199</p>
+            <button onclick="addToCart('Italian Pizza',199)">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-name="fries">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500">
+            <h3>🍟 French Fries</h3>
+            <p>₹99</p>
+            <button onclick="addToCart('French Fries',99)">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-name="biryani">
+            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500">
+            <h3>🍛 Chicken Biryani</h3>
+            <p>₹179</p>
+            <button onclick="addToCart('Chicken Biryani',179)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cart">
+    <h2>🛒 Your Shopping Cart</h2>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="checkout()" style="margin-top:15px;padding:12px 25px;background:#e85d24;color:white;border:0;border-radius:20px;cursor:pointer;">
+        Place Order
+    </button>
+</section>
+
+<footer>
+    <h3>FoodieHub ❤️</h3>
+    <p>Good Food, Good Mood!</p>
+    <p>© 2026 FoodieHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+
+    cart.push({name, price});
+    total += price;
+
+    updateCart();
+
+}
+
+function updateCart() {
+
+    document.getElementById("cart-count").innerText = cart.length;
+    document.getElementById("total").innerText = total;
+
+    let output = "";
+
+    cart.forEach((item, index) => {
+
+        output += `
+        <p>
+        ${item.name} - ₹${item.price}
+        <button onclick="removeItem(${index})">❌</button>
+        </p>
+        `;
+
+    });
+
+    document.getElementById("cart-items").innerHTML =
+        output || "<p>Your cart is empty.</p>";
+
+}
+
+function removeItem(index) {
+
+    total -= cart[index].price;
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+function searchFood() {
+
+    let value = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".food-card").forEach(card => {
+
+        card.style.display =
+            card.dataset.name.includes(value) ? "block" : "none";
+
+    });
+
+}
+
+function checkout() {
+
+    if(cart.length === 0) {
+        alert("Please add food to your cart first!");
+        return;
+    }
+
+    alert("Thank you! Your order total is ₹" + total);
+
+    cart = [];
+    total = 0;
+
+    updateCart();
+
+}
+
+</script>
+
+</body>
+</html>
